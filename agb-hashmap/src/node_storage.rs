@@ -184,7 +184,7 @@ impl<K, V, ALLOCATOR: ClonableAllocator> NodeStorage<K, V, ALLOCATOR> {
     fn resize_to(&mut self, new_size: usize) {
         let mut new_node_storage = Self::with_size_in(new_size, self.allocator().clone());
 
-        for mut node in self.nodes.drain(..) {
+        for node in self.nodes.iter_mut() {
             if let Some((key, value, hash)) = node.take_key_value() {
                 new_node_storage.insert_new(key, value, hash);
             }
